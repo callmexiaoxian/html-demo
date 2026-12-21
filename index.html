@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周五分享会</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #efeee8;
+    font: 16px/1.6 system-ui, sans-serif;
+    color: #173932;
+  }
+  main {
+    width: min(88%, 440px);
+    background: #fffdf7;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 48px #17393212;
+  }
+  header {
+    padding: 32px;
+    color: #f7f7df;
+    background: radial-gradient(circle at 94% 105%, #ffb389 0 26%, transparent 26.3%),
+                radial-gradient(circle at 94% 105%, #277663 0 40%, #164d43 40.3%);
+  }
+  small { font-weight: 600; letter-spacing: 0.16em; }
+  h1 { font-size: clamp(28px, 7vw, 40px); margin: 42px 0 0; }
+  section { padding: 24px 32px 30px; }
+  p { margin: 0; }
+  time { display: block; font-size: 64px; font-weight: 650; letter-spacing: -0.04em; }
+</style>
+<main>
+  <header>
+    <small>团队活动 · 01</small>
+    <h1>周五分享会</h1>
+  </header>
+  <section>
+    <p>开始时间</p>
+    <!-- 练习：把下一行的时间改为 15:00，保存后在浏览器中刷新。 -->
+    <time>14:00</time>
+    <p>三楼会议室 · 欢迎带上你的新作品</p>
+  </section>
+</main>
+</html>
