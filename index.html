@@ -1,47 +1,589 @@
 <!doctype html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>周五分享会</title>
-<style>
-  body {
-    margin: 0;
-    min-height: 100svh;
-    display: grid;
-    place-items: center;
-    background: #efeee8;
-    font: 16px/1.6 system-ui, sans-serif;
-    color: #173932;
-  }
-  main {
-    width: min(88%, 440px);
-    background: #fffdf7;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 16px 48px #17393212;
-  }
-  header {
-    padding: 32px;
-    color: #f7f7df;
-    background: radial-gradient(circle at 94% 105%, #ffb389 0 26%, transparent 26.3%),
-                radial-gradient(circle at 94% 105%, #277663 0 40%, #164d43 40.3%);
-  }
-  small { font-weight: 600; letter-spacing: 0.16em; }
-  h1 { font-size: clamp(28px, 7vw, 40px); margin: 42px 0 0; }
-  section { padding: 24px 32px 30px; }
-  p { margin: 0; }
-  time { display: block; font-size: 64px; font-weight: 650; letter-spacing: -0.04em; }
-</style>
-<main>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>小聚 · 邀请函制作</title>
+  <script>
+    // 想改网站首页的默认内容？修改下面引号里的文字，再提交并推送 index.html。
+    const defaults = {
+      title: "周五分享会",
+      date: "",  // 留空会自动选择最近的周五（含今天），或填写 "2027-01-08"
+      time: "14:00",
+      place: "三楼会议室",
+      note: "欢迎带上你的新作品",
+      theme: "lemon"  // lemon 柠檬黄，blue 海盐蓝，pink 蜜桃粉，mint 薄荷绿
+    };
+  </script>
+  <style>
+    :root {
+      --ink:#20202c; --quiet:#6c6b7d; --line:#dfdfe8; --purple:#6545e9;
+      --paper:#fff; --lilac:#f1effc; --max:1140px;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      color:var(--ink); background:var(--paper); font-synthesis:none;
+    }
+    * { box-sizing:border-box }
+    body,h1,h2,p,figure { margin:0 }
+    button,input,textarea { color:inherit; font:inherit }
+    button { cursor:pointer; touch-action:manipulation; background:none; border:0; padding:0 }
+    button, input { -webkit-tap-highlight-color:transparent }
+    button { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:14px;
+      font-weight:550; transition:background-color .16s,color .16s,border-color .16s,transform .16s }
+    button:active { transform:scale(.98) }
+    :focus-visible { outline:3px solid #987eee; outline-offset:3px }
+    svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8;
+      stroke-linecap:round; stroke-linejoin:round; flex:none; vertical-align:middle }
+    [hidden] { display:none!important }
+    .wrap { width:min(var(--max),91%); margin-inline:auto }
+    header { border-bottom:1px solid #ececf1 }
+    .top,.brand,.nav,.row,.label,.pair,.buttons,.help-head,.view-actions,.head-info { display:flex; align-items:center }
+    .top,.row,.label,.help-head { justify-content:space-between }
+    .top { height:76px }
+    .brand { gap:10px }
+    .brand svg { width:41px; height:41px; stroke:none }
+    .brand b { font-size:23px; font-weight:800; letter-spacing:-1px }
+    .brand span { font:bold 19px "Avenir Next",Arial,sans-serif; letter-spacing:-.9px }
+    .nav { gap:24px }
+    .bare { color:var(--quiet); min-height:38px }
+    .bare:hover { color:var(--purple) }
+    .outline,.primary { border:1px solid var(--line); border-radius:12px; padding:0 18px; height:49px }
+    .outline { background:white }
+    .outline:hover { background:#f8f7ff; border-color:#c7bdf3 }
+    #share { height:40px; border-radius:24px; padding:0 17px }
+    .primary { color:white; background:var(--purple); border-color:transparent; box-shadow:0 3px 7px #4c30b51a }
+    .primary:hover { background:#5334d2 }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(388px,1fr);
+      align-items:stretch; gap:clamp(40px,5.7vw,86px); margin-block:clamp(26px,5vh,62px) 32px }
+    .stage { height:100%; background-color:var(--lilac);
+      background-image:radial-gradient(#d8d4ec .9px,transparent 1px); background-size:16px 16px;
+      border-radius:24px; padding:62px 45px 49px; position:relative; display:grid; place-items:center; min-width:0 }
+    .stage-top { position:absolute; inset:18px 20px auto 23px; display:flex; justify-content:space-between; align-items:center }
+    .head-info { gap:6px; color:#645d80; font-size:13px; font-weight:500 }
+    .head-info svg { width:17px }
+    .icon-button { height:36px; width:36px; background:#ffffffed; border:1px solid #27223c10; border-radius:10px }
+    .icon-button:hover { background:#e8e5f8 }
+    .art { display:block; width:100%; height:auto; border-radius:2.85% / 2.28% }
+    .frame { width:min(100%,clamp(335px,49vh,430px)); transform:rotate(-3deg);
+      filter:drop-shadow(0 18px 17px #3b326e21) drop-shadow(0 3px 3px #32254412) }
+    .stage .frame { position:absolute; width:min(74%,clamp(342px,49vh,421px)); }
+    .spec { font:12px/1.5 "SFMono-Regular",Consolas,monospace; letter-spacing:.03em;
+      position:absolute; bottom:17px; color:#746f8c; text-align:center }
+    .editor { padding:6px 0 8px; min-width:0 }
+    h1 { font-size:clamp(28px,2.2vw,34px); font-weight:730; letter-spacing:-.04em; line-height:1.25 }
+    h1 span { color:var(--purple) }
+    #reset { font-size:13px; gap:6px }
+    #reset svg { width:16px }
+    .intro { color:var(--quiet); font-size:14px; line-height:1.7; margin:8px 0 23px }
+    .fields { display:grid; gap:17px }
+    .pair,.buttons,.view-actions { gap:16px }
+    .pair { display:grid; grid-template-columns:1.36fr 1fr }
+    .pair>div { min-width:0 }
+    .label { font-size:14px; line-height:21px; font-weight:600; margin-bottom:8px }
+    .counter,.optional { font-size:12px; font-weight:400; color:var(--quiet); font-variant-numeric:tabular-nums }
+    .optional { margin-left:6px }
+    input,textarea { display:block; width:100%; min-width:0; border-radius:11px; padding:11px 14px; background:white;
+      border:1px solid var(--line); font-size:15px; line-height:22px; transition:box-shadow .16s,border-color .16s }
+    input { height:46px }
+    input:hover,textarea:hover { border-color:#b7b6c5 }
+    input:focus,textarea:focus { outline:0; border-color:var(--purple); box-shadow:0 0 0 3px #6545e916 }
+    input::placeholder,textarea::placeholder { color:#828193 }
+    input[type=date],input[type=time] { appearance:none; -webkit-appearance:none; font-variant-numeric:tabular-nums; text-align:left }
+    input::-webkit-date-and-time-value { text-align:left }
+    input::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.7 }
+    .loc { position:relative }
+    .loc svg { position:absolute; left:13px; top:13px; color:#848398; pointer-events:none }
+    .loc input { padding-left:40px }
+    .themes { min-width:0; margin:3px 0 0; padding:0; border:0 }
+    .themes legend { padding:0; margin-bottom:11px }
+    #swatches { display:grid; grid-template-columns:repeat(4,1fr); gap:11px }
+    .theme { position:relative; display:grid; text-align:center; font-size:13px; cursor:pointer; color:#5f5d71; gap:8px }
+    .theme input { position:absolute; width:1px; height:1px; opacity:0; padding:0 }
+    .stripe { display:flex; border-radius:9px; height:42px; overflow:hidden; outline:2px solid transparent; outline-offset:3px;
+      transition:outline-color .15s; position:relative }
+    .stripe i { width:28% }
+    .stripe i:first-child { width:44% }
+    .stripe svg { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:21px; height:21px; color:#fff;
+      padding:4px; background:var(--ink); border-radius:50%; stroke-width:3; opacity:0 }
+    .theme input:checked+.stripe { outline-color:var(--purple) }
+    .theme input:checked+.stripe svg { opacity:1 }
+    .theme input:checked~.tname { color:#5a3dd8; font-weight:650 }
+    .theme input:focus-visible+.stripe { outline:3px double var(--ink) }
+    .theme:hover .stripe { outline-color:#b6a9e8 }
+    .buttons { margin-top:26px; gap:12px }
+    .buttons button,.view-actions button { font-size:15px; font-weight:600 }
+    .buttons .primary { flex:1.28 }
+    .buttons .outline { flex:1 }
+    .privacy { margin-top:14px; color:var(--quiet); text-align:center; font-size:12px; line-height:1.6 }
+    .privacy svg { width:14px; height:14px; margin-right:4px; vertical-align:-2px }
+    dialog { width:min(440px,92vw); border:0; border-radius:21px; padding:26px; background:#fff; color:var(--ink);
+      box-shadow:0 18px 90px #1816292b; max-height:90dvh }
+    dialog::backdrop { background:rgba(23,17,48,.53); backdrop-filter:blur(5px) }
+    .help-head { margin-bottom:20px }
+    h2 { font-size:21px }
+    dialog p { font-size:14px; color:#56536a; line-height:1.7; margin:6px 0 16px }
+    dialog strong { font-size:15px }
+    dialog .primary { width:100%; height:44px }
+    #enlarged { padding:0; background:transparent; box-shadow:none; width:min(90vw,64vh,670px); overflow:visible }
+    #enlarged .icon-button { position:absolute; top:-18px; right:-10px; border-radius:50%; z-index:1 }
+    #previewImage { display:block; width:100%; border-radius:3% }
+    #copyData { height:114px; resize:vertical; margin-bottom:14px; font-size:14px; word-break:break-all }
+    .toast { position:fixed; z-index:5; bottom:32px; left:50%; transform:translate(-50%,12px); pointer-events:none; opacity:0;
+      background:var(--ink); color:white; padding:12px 20px; border-radius:12px; font-size:14px; text-align:center;
+      transition:opacity .2s, transform .2s; width:max-content; max-width:90vw }
+    .toast.show { opacity:1; transform:translate(-50%,0) }
+    .guest main { display:block; max-width:660px; margin-top:22px }
+    .guest .editor,.guest .stage-top,.guest .spec,.guest #help { display:none }
+    .guest .stage { padding:30px; height:auto }
+    .guest .stage .frame { position:static; transform:none; width:min(100%,54vh,480px) }
+    .view-actions { justify-content:center; margin-top:18px; flex-wrap:wrap }
+    @media (min-width:861px) and (max-height:810px) {
+      .top { height:65px } .workspace { margin-top:22px; margin-bottom:20px }
+      .editor { padding-block:0 } .fields { gap:13px } .label { margin-bottom:6px }
+      .intro { margin:5px 0 17px } .buttons { margin-top:19px } .privacy { margin-top:9px }
+      input { height:43px; padding-block:9px } .loc svg { top:12px }
+      .stage .frame { width:min(72%,49vh,368px) }
+    }
+    @media (max-width:860px) {
+      .wrap { width:min(92%,610px) }
+      .top { height:65px } .nav { gap:15px } .brand { gap:7px }
+      .brand b { font-size:20px } .brand span { font-size:17px }
+      .brand svg { width:35px; height:35px }
+      .workspace { grid-template-columns:1fr; gap:24px; margin:18px auto 30px }
+      .stage { height:auto; padding:32px 20px 38px; border-radius:18px }
+      .stage .frame { width:min(68%,316px); position:relative; transform:rotate(-2deg) }
+      .stage-top { inset:12px 12px auto 14px }
+      .spec { font-size:10px; bottom:8px }
+      .head-info { font-size:12px } .head-info svg { display:none }
+      .editor { padding:0 3px } input { font-size:16px }
+      .fields { gap:15px } .buttons { margin-top:22px }
+      .guest .stage { padding:18px } .intro { margin-bottom:17px }
+    }
+    @media (max-width:530px) {
+      .nav { gap:10px } #share { font-size:13px; padding:0 12px; height:37px; gap:5px }
+      .nav svg { width:17px } #help span { display:none } #help { width:34px } #help svg { width:21px; height:21px }
+      .stage .frame { width:min(74%,270px) } .head-info { display:none }
+      .stage-top { justify-content:flex-end; right:8px; top:8px; z-index:1 }
+      .stage { padding:23px 12px 33px } .icon-button { width:34px; height:34px }
+      .brand span { font-size:15px }
+      .outline,.primary { padding:0 10px } .buttons { gap:9px }
+      .buttons button,.view-actions button { font-size:14px; gap:6px } .view-actions { gap:8px }
+      .pair { gap:10px } .pair input { padding-inline:9px; font-size:15px }
+      #swatches { gap:9px } .theme { font-size:12px }
+      .privacy { font-size:11px } .stripe { height:39px }
+      .guest .brand span { display:none } .guest #makeOwn { font-size:13px }
+    }
+    @media (max-width:360px) {
+      .brand span { display:none } .intro { font-size:13px }
+      .buttons button { padding-inline:4px }
+      .pair input { padding-inline:6px; font-size:14px }
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1 .7-1.7.9-1.7 2.2M12 17h.01"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5m-3.3-3.3 2-2a4.7 4.7 0 0 1 6.6 6.6l-3.2 3.1a4.7 4.7 0 0 1-6.6 0m4-3.8a4.7 4.7 0 0 0-6.6 0l-3.2 3.1a4.7 4.7 0 0 0 6.6 6.6l2-2"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12S5 5 12 5s10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.6 8.6 0 1 1 1.3 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
   <header>
-    <small>团队活动 · 01</small>
-    <h1>周五分享会</h1>
+    <div class="wrap top">
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="13" y="7" width="30" height="36" rx="8" fill="#ffd941" transform="rotate(14 28 25)"/>
+          <g transform="rotate(-12 21 24)">
+            <rect x="4" y="4" width="33" height="38" rx="9" fill="#6745ed"/>
+            <path d="M13 24Q20 36 29 24" stroke="#fff" stroke-width="2.7"/>
+            <path d="M17 15v4m10-4v4" stroke="#fff" stroke-width="3.2"/>
+          </g>
+        </svg>
+        <b>小聚</b><span>PopInvite</span>
+      </div>
+      <nav class="nav" aria-label="邀请函工具">
+        <button class="bare" id="help" aria-label="使用说明"><svg><use href="#i-help"/></svg><span>使用说明</span></button>
+        <button class="bare" id="makeOwn" hidden>我也要制作</button>
+        <button class="outline" id="share" hidden><svg><use href="#i-share"/></svg>分享链接</button>
+      </nav>
+    </div>
   </header>
-  <section>
-    <p>开始时间</p>
-    <!-- 练习：把下一行的时间改为 15:00，保存后在浏览器中刷新。 -->
-    <time>14:00</time>
-    <p>三楼会议室 · 欢迎带上你的新作品</p>
-  </section>
-</main>
+  <main class="wrap workspace">
+    <div>
+      <figure class="stage">
+        <div class="stage-top">
+          <div class="head-info"><svg><use href="#i-eye"/></svg>实时预览</div>
+          <button class="icon-button" id="zoom" aria-label="放大预览" title="放大预览"><svg><use href="#i-zoom"/></svg></button>
+        </div>
+        <div class="frame"><canvas class="art" id="poster" width="1200" height="1500" role="img" aria-label="活动海报"></canvas></div>
+        <figcaption class="spec">PNG · 1200 × 1500 px</figcaption>
+      </figure>
+      <div class="view-actions" hidden>
+        <button class="primary" data-download><svg><use href="#i-down"/></svg>下载海报</button>
+        <button class="outline" data-copy><svg><use href="#i-copy"/></svg>复制文案</button>
+      </div>
+    </div>
+    <section class="editor" aria-labelledby="editorTitle">
+      <div class="row">
+        <h1 id="editorTitle">制作邀请函<span>。</span></h1>
+        <button id="reset" class="bare"><svg><use href="#i-redo"/></svg>恢复示例</button>
+      </div>
+      <p class="intro">填好活动信息，做一张可以发进群里的邀请函。</p>
+      <form id="eventForm">
+        <div class="fields">
+          <div>
+            <div class="label"><label for="title">活动名称</label><span id="titleCount" class="counter"></span></div>
+            <input id="title" name="title" maxlength="16" required placeholder="例如，周五分享会" autocomplete="off">
+          </div>
+          <div class="pair">
+            <div>
+              <label class="label" for="date">活动日期</label>
+              <input id="date" name="date" type="date" required min="1000-01-01" max="9999-12-31">
+            </div>
+            <div>
+              <label class="label" for="time">开始时间</label>
+              <input id="time" name="time" type="time" required>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="place">活动地点</label>
+            <div class="loc"><svg><use href="#i-pin"/></svg><input id="place" name="place" required maxlength="30" placeholder="会议室、咖啡馆或线上会议" autocomplete="off"></div>
+          </div>
+          <div>
+            <div class="label"><label for="note">邀请语<span class="optional">选填</span></label><span id="noteCount" class="counter"></span></div>
+            <input id="note" name="note" maxlength="36" placeholder="想对大家说点什么？" autocomplete="off">
+          </div>
+          <fieldset class="themes">
+            <legend class="label">海报配色</legend>
+            <div id="swatches"></div>
+          </fieldset>
+        </div>
+        <div class="buttons">
+          <button type="button" class="primary" data-download><svg><use href="#i-down"/></svg>下载海报</button>
+          <button type="button" class="outline" data-copy><svg><use href="#i-copy"/></svg>复制文案</button>
+        </div>
+        <p class="privacy"><svg><use href="#i-lock"/></svg>内容仅在当前页面编辑，不会自动提交到仓库</p>
+      </form>
+    </section>
+  </main>
+  <dialog id="instructions" aria-labelledby="instrHead">
+    <div class="help-head"><h2 id="instrHead">使用说明</h2><button class="icon-button" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <strong>制作海报</strong>
+    <p>填写时间和地点，选一种配色。点预览区右上角可以放大。刷新页面会恢复默认内容。</p>
+    <strong>发给朋友</strong>
+    <p>下载 PNG 海报或复制邀请文案。网站发布后，还能通过「分享链接」发送这一次的邀请。拿到链接的人可以看到其中的活动信息。</p>
+    <strong>更新网站首页</strong>
+    <p>修改 index.html 开头的 defaults，保存后在 GitHub Desktop 提交并推送。已经发出的专属邀请链接会保留原来的活动信息。</p>
+    <button class="primary" data-close>知道了</button>
+  </dialog>
+  <dialog id="enlarged" aria-label="放大查看海报">
+    <button class="icon-button" data-close aria-label="关闭预览"><svg><use href="#i-close"/></svg></button>
+    <img id="previewImage" alt="海报大图">
+  </dialog>
+  <dialog id="copyDialog" aria-labelledby="copyHead">
+    <div class="help-head"><h2 id="copyHead">分享邀请</h2><button class="icon-button" data-close aria-label="关闭"><svg><use href="#i-close"/></svg></button></div>
+    <p id="copyHint"></p>
+    <textarea readonly id="copyData" aria-label="待复制的内容" spellcheck="false"></textarea>
+    <button class="primary" id="copyNow">复制链接</button>
+  </dialog>
+  <dialog id="resetDialog" aria-labelledby="resetHead">
+    <div class="help-head"><h2 id="resetHead">恢复示例？</h2><button class="icon-button" data-close aria-label="取消"><svg><use href="#i-close"/></svg></button></div>
+    <p>当前填写的内容和配色会被示例替换。</p>
+    <button class="primary" id="doReset">确认恢复</button>
+  </dialog>
+  <div class="toast" id="message" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const form = $("eventForm");
+const canvas = $("poster");
+const ctx = canvas.getContext("2d");
+const ink = "#211d26", cream = "#fffdf2";
+const themes = {
+  lemon:{ name:"柠檬黄", bg:"#ffe25b", flower:"#b5a0ff", sun:"#ff764e", fg:ink, heart:"#ff674e", stem:"#72ba64" },
+  blue: { name:"海盐蓝", bg:"#3654ca", flower:"#a8dcef", sun:"#beec85", fg:cream, heart:"#ff8fa8", stem:"#96d8c3" },
+  pink: { name:"蜜桃粉", bg:"#ffb9d4", flower:"#ff674b", sun:"#ffe469", fg:ink, heart:"#8254e0", stem:"#82c49c" },
+  mint: { name:"薄荷绿", bg:"#a6e9cc", flower:"#f9f4df", sun:"#82acff", fg:ink, heart:"#ff716e", stem:"#55b597" }
+};
+const two = n => String(n).padStart(2,"0");
+function nextFriday() {
+  const d=new Date();
+  d.setDate(d.getDate()+(5-d.getDay()+7)%7);
+  return [d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join("-");
+}
+const preset={...defaults, date:defaults.date || nextFriday()};
+const online=location.protocol==="https:" || location.protocol==="http:";
+$("share").hidden=!online;
+for(const [id,theme] of Object.entries(themes)){
+  const label=document.createElement("label");
+  label.className="theme";
+  label.innerHTML='<input type="radio" name="theme" value="'+id+'"><span class="stripe"><i></i><i></i><i></i><svg><use href="#i-check"/></svg></span><span class="tname"></span>';
+  label.querySelector(".tname").textContent=theme.name;
+  label.querySelectorAll("i").forEach((item,i)=>item.style.background=[theme.bg,theme.flower,theme.sun][i]);
+  $("swatches").append(label);
+}
+const keys=["title","date","time","place","note","theme"];
+const read=()=>Object.fromEntries(keys.map(k=>[k,form.elements.namedItem(k).value.trim()]));
+function setEvent(data){
+  keys.forEach(k=>form.elements.namedItem(k).value=data[k]);
+  ["title","place"].forEach(k=>$(k).setCustomValidity(""));
+  render();
+}
+function info(data){
+  const [year,month,day] = data.date.split("-");
+  const weekday=data.date?"周"+"日一二三四五六"[new Date(data.date+"T12:00:00").getDay()]:"";
+  return {year,month,day,weekday};
+}
+function asText(data){
+  const {year,month,day,weekday}=info(data);
+  return [data.title,year+"年"+month+"月"+day+"日（"+weekday+"） "+data.time,data.place,data.note].filter(Boolean).join("\n");
+}
+let hideId;
+function notify(message){
+  clearTimeout(hideId);
+  $("message").textContent=message; $("message").classList.add("show");
+  hideId=setTimeout(()=>$("message").classList.remove("show"),2800);
+}
+function valid(){
+  ["title","place"].forEach(k=>$(k).setCustomValidity($(k).value.trim()?"":"请填写"+(k==="title"?"活动名称":"活动地点")));
+  return form.reportValidity();
+}
+
+// 用同一张画布完成实时预览、全屏预览和高清海报导出。
+const pi=Math.PI;
+const bodyFont='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
+const displayFont='"Avenir Next",Arial,'+bodyFont;
+function at(x,y,angle,scale,draw){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(scale,scale);draw();ctx.restore();
+}
+function paint(shape,fill,line=0,stroke=ink){
+  if(fill){ctx.fillStyle=fill;ctx.fill(shape)}
+  if(line){ctx.lineWidth=line;ctx.strokeStyle=stroke;ctx.stroke(shape)}
+}
+function path(d,fill,line,stroke){paint(new Path2D(d),fill,line,stroke)}
+function ellipse(x,y,rx,ry,color,line=0,angle=0){
+  const p=new Path2D();p.ellipse(x,y,rx,ry,angle,0,2*pi);paint(p,color,line);
+}
+function star(x,y,r,color,angle=0){
+  at(x,y,angle,r/20,()=>path("M0 -24 Q2 -3 18 0 Q2 3 0 24 Q-2 3 -18 0 Q-2 -3 0 -24Z",color));
+}
+function text(s,x,y,size,weight,color,align="center",font=bodyFont,thickness=0,maxWidth=570){
+  ctx.font=weight+" "+size+"px "+font;
+  ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;
+  if(thickness){ctx.strokeStyle=color;ctx.lineWidth=thickness;ctx.strokeText(s,x,y,maxWidth)}
+  ctx.fillText(s,x,y,maxWidth);
+}
+function splitText(s,limit,base,weight,maxRows=2){
+  const letters=[...s];
+  function measure(a,size){ctx.font=weight+" "+size+"px "+bodyFont;return ctx.measureText(a).width}
+  if(measure(s,base)<=limit) return {rows:[s],size:base};
+  const fit=Math.floor(base*limit/measure(s,base));
+  if(fit>=base*.63||maxRows===1) return {rows:[s],size:fit};
+  let best=Infinity, rows=[s];
+  for(let i=1;i<letters.length;i++){
+    const first=letters.slice(0,i).join("").trim(),last=letters.slice(i).join("").trim();
+    const penalty=/^[。，！？、；：）】]/u.test(last)||/[（【]$/u.test(first)?limit:0;
+    const score=Math.max(measure(first,base),measure(last,base))+penalty;
+    if(score<best){rows=[first,last];best=score}
+  }
+  return {rows,size:Math.min(base,Math.floor(base*limit/best))};
+}
+function drawFriends(t){
+  // 叶片、茎和手绘的小星星
+  path("M193 140 Q216 190 257 223 L283 334 H255 Q255 231 183 155Z",t.stem,5);
+  path("M366 332 Q362 239 419 193 L434 202 Q386 244 390 332Z",t.stem,5);
+  path("M259 321 Q133 339 93 248 Q225 215 259 321Z",t.stem,5);
+  path("M261 316 Q186 271 128 260",null,4);
+  path("M382 317 Q405 239 535 249 Q507 327 382 317Z",t.stem,5);
+  path("M388 315 Q449 273 505 261",null,4);
+  path("M354 320 Q298 301 296 252 Q352 262 354 320Z",t.stem,5);
+  star(61,56,20,t.fg,.12); star(506,34,24,t.fg,.12);star(545,64,9,t.fg);
+  star(60,226,15,t.fg,-.14);star(548,218,12,t.fg,.2);
+  path("M74 96 L51 80 M67 115 L40 110 M495 97 L517 74 M512 113 L539 100",null,5,t.fg);
+  at(334,40,.16,.96,()=>{
+    path("M0 20 C-9 11 -31 1 -26 -15 C-21 -29 -6 -27 0 -14 C7 -28 25 -29 27 -12 Q30 2 0 20Z",t.heart,4.5);
+  });
+  at(202,147,-.19,.99,()=>{
+    // 花瓣用切线相接的圆弧组成。
+    const petals=new Path2D(), count=10,orbit=91,r=40,step=pi*2/count;
+    const arc=Math.asin(orbit*Math.sin(step/2)/r)+step/2;
+    for(let i=0;i<count;i++){
+      const angle=i*step;
+      petals.arc(orbit*Math.cos(angle),orbit*Math.sin(angle),r,angle-arc,angle+arc);
+    }
+    petals.closePath();
+    at(2,6,0,1,()=>paint(petals,ink,5));
+    paint(petals,t.flower,5);
+    ellipse(0,0,75,75,"#fff9e9",5);
+    ellipse(-15,-13,7,17,ink);ellipse(22,-13,7,17,ink);
+    path("M-34 12 C-25 55 32 52 40 8 M-41 16L-29 8 M33 6L46 11",null,5);
+    ellipse(-48,2,9,5,"#ff9c86",0,-.2);ellipse(51,-1,9,5,"#ff9c86",0,.2);
+  });
+  at(408,179,.18,.94,()=>{
+    const sun=new Path2D(), n=13;
+    for(let i=0;i<2*n;i++){
+      const a=i*pi/n-pi/2;
+      const radius=i%2?92:129;
+      const x=radius*Math.cos(a),y=radius*Math.sin(a);
+      if(i===0) sun.moveTo(x,y); else sun.lineTo(x,y);
+    }
+    sun.closePath();
+    at(3,6,0,1,()=>paint(sun,ink,6));
+    paint(sun,t.sun,5);
+    ellipse(-27,-16,8.5,19,ink);
+    path("M12 -6 Q24 -30 42 -14",null,7);
+    path("M-45 10 Q0 30 45 8 C33 70 -27 71 -45 10Z",ink,5);
+    path("M-24 38 Q2 23 28 39 Q1 64 -24 38Z","#fff4db");
+    path("M-62 -2l-4 10m14 -9-4 10M59 -1l-4 10m15-8-4 10",null,3.5);
+  });
+}
+function render(){
+  const data=read(),t=themes[data.theme]||themes.lemon;
+  const {year,month,day,weekday}=info(data);
+  $("titleCount").textContent=$("title").value.length+" / 16";
+  $("noteCount").textContent=$("note").value.length+" / 36";
+  canvas.setAttribute("aria-label",asText(data));
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,750);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.save();
+  const ticket=new Path2D("M20 0H580Q600 0 600 20V547A18 18 0 0 0 600 583V730Q600 750 580 750H20Q0 750 0 730V583A18 18 0 0 0 0 547V20Q0 0 20 0Z");
+  ctx.clip(ticket);
+  ctx.fillStyle=t.bg;ctx.fillRect(0,0,600,750);
+  ctx.fillStyle=cream;ctx.fillRect(0,565,600,185);
+  const fg=t.fg;
+  path("M42 44H165 M435 44H558",null,2,fg);
+  star(180,44,8,fg);star(420,44,8,fg);
+  text("Y O U ’ R E   I N V I T E D",300,45,16,800,fg,"center",displayFont,0,208);
+  const heading=splitText(data.title||"活动名称",526,98,900);
+  const note=splitText(data.note,510,26,550);
+  const lineHeight=Math.min(heading.size,heading.rows.length===2?66:98);
+  let top=72;
+  heading.rows.forEach((s,i)=>text(s,300,top+lineHeight*(.54+i*1.13),lineHeight,900,fg,"center",bodyFont,lineHeight*.035));
+  top+=lineHeight*(heading.rows.length===2?2.21:1.06);
+  if(data.note){
+    top+=10;
+    note.rows.forEach((s,i)=>text(s,300,top+note.size*(.5+i*1.22),note.size,550,fg));
+    top+=note.size*(note.rows.length===1?1:2.22);
+  }
+  ctx.save();ctx.beginPath();ctx.rect(0,0,600,565);ctx.clip();
+  const scale=Math.min(1.12,(565-top-7)/308);
+  at(300-300*scale,565-308*scale,0,scale,()=>drawFriends(t));
+  ctx.restore();
+  ctx.save();ctx.setLineDash([8,7]);path("M19 565H581",null,2.5,ink);ctx.restore();
+  text(data.date?month+"."+day:"--.--",38,632,64,700,ink,"left",displayFont,1.5,180);
+  text(year||"----",268,615,22,700,ink,"center",displayFont,0,69);
+  text(weekday||"周几",268,647,24,750,ink);
+  path("M327 604V661",null,2,"#afa997");
+  text(data.time||"--:--",558,632,64,700,ink,"right",displayFont,1.5,202);
+  at(52,705,0,.92,()=>{
+    path("M0 14 C-4 8 -12 1 -12 -6 A12 12 0 1 1 12 -6 C12 1 4 9 0 14Z",ink);
+    ellipse(0,-6,4.6,4.6,cream);
+  });
+  const loc=splitText(data.place||"活动地点",data.place.length>15?478:324,26,650);
+  const locsize=loc.rows.length>1?Math.min(21,loc.size):loc.size;
+  loc.rows.forEach((s,i)=>text(s,79,704+(i-(loc.rows.length-1)/2)*locsize*1.18,locsize,650,ink,"left"));
+  if(data.place.length<=15){
+    let x=430;
+    ctx.fillStyle=ink;
+    for(const bar of [2,1,4,2,3,1,5,1,2,1,1,4,5,3,2,3,1,5,4,3,2,4,2,2,1,2,4]){
+      ctx.fillRect(x,687,bar,33);x+=bar+2.2;
+    }
+  }
+  ctx.restore();
+}
+form.addEventListener("input",e=>{
+  if(e.target.matches("input")) e.target.setCustomValidity("");
+  render();
+});
+form.addEventListener("change",render);
+form.addEventListener("submit",e=>e.preventDefault());
+$("reset").onclick=()=>$("resetDialog").showModal();
+$("doReset").onclick=()=>{ setEvent(preset);$("resetDialog").close();notify("已恢复示例") };
+$("help").onclick=()=>$("instructions").showModal();
+$("zoom").onclick=()=>{
+  $("previewImage").src=canvas.toDataURL("image/png");
+  $("previewImage").alt=canvas.getAttribute("aria-label");
+  $("enlarged").showModal();
+};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{
+  if(e.target!==d)return;
+  const r=d.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+}));
+function savePoster(){
+  if(!valid())return;
+  render();
+  const data=read();
+  canvas.toBlob(blob=>{
+    if(!blob){$("zoom").click();return}
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(blob);
+    link.download=data.title.replace(/[\\/:*?"<>|]/g,"_")+"-"+data.date+".png";
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    notify("已生成 PNG 海报");
+  },"image/png");
+}
+document.querySelectorAll("[data-download]").forEach(b=>b.onclick=savePoster);
+function copyPanel(value,isLink){
+  $("copyHead").textContent=isLink?"分享邀请链接":"复制邀请文案";
+  $("copyHint").textContent=isLink?"链接里包含这次填写的活动信息。任何拿到链接的人都能看到，请勿包含保密内容。":"选中下方文字，即可手动复制到群聊。";
+  $("copyData").value=value;
+  $("copyNow").textContent=isLink?"复制邀请链接":"复制文案";
+  $("copyNow").onclick=()=>copyValue(value,isLink,true);
+  $("copyDialog").showModal();
+}
+async function copyValue(value,isLink,fromPanel=false){
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    if(!fromPanel) copyPanel(value,isLink);
+    $("copyData").focus();$("copyData").select();
+    try { if(!document.execCommand("copy")) throw Error() }
+    catch { $("copyHint").textContent="请长按选中文字复制，或按 ⌘ C / Ctrl C 手动复制。";return }
+  }
+  $("copyDialog").close();
+  notify(isLink?"邀请链接已复制":"邀请文案已复制");
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{if(valid())copyValue(asText(read()),false)});
+$("share").onclick=()=>{
+  if(!valid())return;
+  const url=new URL(location.href);
+  url.search="";url.hash=new URLSearchParams({invite:"1",...read()}).toString();
+  copyPanel(url.href,true);
+};
+function readInvite(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  if(params.get("invite")!=="1")return null;
+  const value=Object.fromEntries(keys.map(k=>[k,(params.get(k)||"").trim()]));
+  if(!value.title || !value.place || value.title.length>16 || value.place.length>30 || value.note.length>36 ||
+    !Object.hasOwn(themes,value.theme) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value.time) ||
+    !/^[1-9]\d{3}-\d\d-\d\d$/.test(value.date) ||
+    [value.title,value.place,value.note].some(s=>/[\u0000-\u001f\u007f]/.test(s)))return null;
+  const dateInput=document.createElement("input");
+  dateInput.type="date";dateInput.value=value.date;
+  return dateInput.value?value:null;
+}
+function onLocation(){
+  const invite=readInvite();
+  document.body.classList.toggle("guest",!!invite);
+  document.querySelector(".view-actions").hidden=!invite;
+  $("makeOwn").hidden=!invite;
+  document.title=invite?invite.title+" · 小聚邀请函":"小聚 · 邀请函制作";
+  setEvent(invite||preset);
+  if(!invite&&location.hash.startsWith("#invite="))notify("邀请链接不完整，已显示示例");
+}
+$("makeOwn").onclick=()=>{location.hash=""};
+window.addEventListener("hashchange",onLocation);
+onLocation();
+</script>
+</body>
 </html>
